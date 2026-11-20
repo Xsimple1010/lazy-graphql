@@ -1,16 +1,21 @@
 use std::fmt::Display;
 
-use sea_orm::DbErr;
-
 #[derive(Debug)]
 pub enum ServiceError {
     Validation(String),
-    Database(DbErr),
+    Database(surrealdb::Error),
 }
 
-impl From<DbErr> for ServiceError {
-    fn from(value: DbErr) -> Self {
+impl From<surrealdb::Error> for ServiceError {
+    fn from(value: surrealdb::Error) -> Self {
         Self::Database(value)
+    }
+}
+
+// já que você usa #[validate(nested)], vale converter direto
+impl From<validator::ValidationErrors> for ServiceError {
+    fn from(value: validator::ValidationErrors) -> Self {
+        Self::Validation(value.to_string())
     }
 }
 

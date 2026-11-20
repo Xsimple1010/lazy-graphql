@@ -1,30 +1,39 @@
-use std::env;
+use crate::env_util::required_env;
 
-fn required(key: &str) -> String {
-    env::var(key).unwrap_or_else(|_| panic!("Variável de ambiente {key} não definida"))
+pub fn get_db_address() -> String {
+    required_env("DATABASE_ADDRESS")
+}
+pub fn get_db_username() -> String {
+    required_env("DATABASE_USERNAME")
+}
+pub fn get_db_password() -> String {
+    required_env("DATABASE_PASSWORD")
+}
+pub fn get_db_use_ns() -> String {
+    required_env("DATABASE_NS")
+}
+pub fn get_db_use_db() -> String {
+    required_env("DATABASE_DB")
 }
 
-pub fn get_db_url() -> String {
-    required("DATABASE_URL")
-}
 pub fn get_aws_region() -> String {
-    required("AWS_REGION")
+    required_env("AWS_REGION")
 }
 pub fn get_aws_s3_bucket_name() -> String {
-    required("AWS_S3_BUCKET_NAME")
+    required_env("AWS_S3_BUCKET_NAME")
 }
 pub fn get_azure_client_id() -> String {
-    required("AZURE_CLIENT_ID")
+    required_env("AZURE_CLIENT_ID")
 }
 pub fn get_azure_client_secret() -> String {
-    required("AZURE_CLIENT_SECRET")
+    required_env("AZURE_CLIENT_SECRET")
 }
 pub fn get_azure_tenant_id() -> String {
-    required("AZURE_TENANT_ID")
+    required_env("AZURE_TENANT_ID")
 }
 pub fn get_azure_vault_url() -> String {
-    required("AZURE_VAULT_URL")
+    required_env("AZURE_VAULT_URL")
 }
 pub fn get_redis_url() -> String {
-    required("w")
+    required_env("REDIS_URL")
 }

@@ -10,30 +10,37 @@ use axum::extract::ws::WebSocket;
 use google_firebase::firebase::FirebaseClaims;
 use rdkafka::producer::FutureProducer;
 use redis::aio::ConnectionManager;
-use sea_orm::{Database, DatabaseConnection};
+// use sea_orm::{Database, DatabaseConnection};
 use serde::de::DeserializeOwned;
-use std::time::Duration;
+use surrealdb::Surreal;
+use surrealdb::engine::remote::ws::{Client, Wss};
+use surrealdb::opt::auth::Root;
 use tokio::sync::OnceCell;
 
-static DB: OnceCell<DatabaseConnection> = OnceCell::const_new();
+static DB: OnceCell<Surreal<Client>> = OnceCell::const_new();
 static REDIS_CONNECTION_MANAGER: OnceCell<ConnectionManager> = OnceCell::const_new();
 static REDIS_NOTIFICATION: OnceCell<RedisNotification> = OnceCell::const_new();
 // static KEY_VAULT: OnceCell<KeyVaultEnvCredential> = OnceCell::const_new();
 static KAFKA_PRODUCE: OnceCell<FutureProducer> = OnceCell::const_new();
 static S3MANAGER: OnceCell<AwsS3Manager> = OnceCell::const_new();
 
-pub async fn create_db_connection() -> DatabaseConnection {
-    let data_base_url = env_vars::get_db_url();
-    let mut opt = sea_orm::ConnectOptions::new(data_base_url);
-    opt.max_connections(100)
-        .min_connections(5)
-        .connect_timeout(Duration::from_secs(8))
-        .idle_timeout(Duration::from_secs(8))
-        .max_lifetime(Duration::from_secs(8))
-        .sqlx_logging(false);
-    Database::connect(opt)
-        .await
-        .expect("Fail to initialize database connection")
+pub async fn create_db_connection() -> Surreal<Client> {
+    let data_base_url = env_vars::get_db_address();
+    let data_base_username = env_vars::get_db_address();
+    let data_base_password = env_vars::get_db_address();
+
+    let db = Surreal::new::<Wss>(data_base_url).await.unwrap();
+
+    db.signin(Root {
+        username: data_base_username,
+        password: data_base_password,
+    })
+    .await
+    .unwrap();
+
+    db.use_ns("main").use_db("main").await.unwrap();
+
+    db
 }
 
 #[async_trait::async_trait]
@@ -83,11 +90,11 @@ pub trait ServiceState<
             .clone()
     }
 
-    async fn get_db_ref<'a>(&self) -> &'a DatabaseConnection {
+    async fn get_db_ref<'a>(&self) -> &'a Surreal<Client> {
         DB.get_or_init(create_db_connection).await
     }
 
-    async fn get_db() -> DatabaseConnection {
+    async fn get_db() -> Surreal<Client> {
         DB.get_or_init(create_db_connection).await.clone()
     }
 
