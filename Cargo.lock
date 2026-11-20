@@ -549,12 +549,18 @@ dependencies = [
 
 [[package]]
 name = "aws-s3-manager"
-version = "0.1.3"
-source = "git+https://github.com/Xsimple1010/aws-s3-manager.git#1576acda118b53af0794b35b1a05ec937f172081"
+version = "0.1.4"
+source = "git+https://github.com/Xsimple1010/aws-s3-manager.git#ec7d708513f13beab9d537219d89198c8efd391c"
 dependencies = [
  "aws-config",
  "aws-sdk-s3",
+ "base64 0.23.1",
+ "chrono",
+ "hex",
+ "hmac",
  "serde",
+ "serde_json",
+ "sha2 0.11.1",
 ]
 
 [[package]]
@@ -3289,7 +3295,7 @@ dependencies = [
  "quinn-udp",
  "rustc-hash",
  "rustls 0.23.46",
- "socket2 0.5.10",
+ "socket2 0.6.5",
  "thiserror",
  "tokio",
  "tracing",
@@ -3328,7 +3334,7 @@ dependencies = [
  "cfg_aliases",
  "libc",
  "once_cell",
- "socket2 0.5.10",
+ "socket2 0.6.5",
  "tracing",
  "windows-sys 0.61.2",
 ]

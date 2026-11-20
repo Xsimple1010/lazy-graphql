@@ -76,7 +76,9 @@ pub trait ServiceState<
 
     async fn get_s3_manager(&self) -> AwsS3Manager {
         S3MANAGER
-            .get_or_init(async || AwsS3Manager::new(get_aws_s3_bucket_name(), get_aws_region()))
+            .get_or_init(async || {
+                AwsS3Manager::new(get_aws_s3_bucket_name(), get_aws_region()).await
+            })
             .await
             .clone()
     }
