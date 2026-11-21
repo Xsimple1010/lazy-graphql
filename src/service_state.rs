@@ -1,7 +1,4 @@
-use crate::env_vars::{
-    get_aws_region, get_aws_s3_bucket_name, get_db_address, get_db_password, get_db_use_db,
-    get_db_use_ns, get_redis_url,
-};
+use crate::env_vars::{get_aws_region, get_aws_s3_bucket_name, get_db_address, get_db_password, get_db_use_db, get_db_use_ns, get_db_username, get_redis_url};
 use crate::error::ServiceError;
 use crate::graphql_subscription_operation::on_connection_init;
 use crate::kafka_common::setup::create_producer;
@@ -31,7 +28,7 @@ pub async fn create_db_connection() -> Surreal<Client> {
     let db = Surreal::new::<Wss>(get_db_address()).await.unwrap();
 
     db.signin(Root {
-        username: get_db_use_db(),
+        username: get_db_username(),
         password: get_db_password(),
     })
     .await

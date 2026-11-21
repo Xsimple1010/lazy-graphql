@@ -2516,7 +2516,7 @@ dependencies = [
 
 [[package]]
 name = "lazy-graphql"
-version = "0.1.7-surrealdb"
+version = "0.1.8-surrealdb"
 dependencies = [
  "async-graphql",
  "async-graphql-axum",
