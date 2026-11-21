@@ -1,5 +1,6 @@
 pub mod auth;
 pub mod cron_job_setup;
+pub mod db;
 pub mod env_util;
 pub mod env_vars;
 pub mod error;
