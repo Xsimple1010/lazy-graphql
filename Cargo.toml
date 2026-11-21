@@ -3,7 +3,7 @@ members = [".", "macros"]
 
 [package]
 name = "lazy-graphql"
-version = "0.1.9-surrealdb"
+version = "0.2.0-surrealdb"
 edition = "2024"
 
 [dependencies]

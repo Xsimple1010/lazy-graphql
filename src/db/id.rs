@@ -1,6 +1,8 @@
 use async_graphql::{InputValueError, InputValueResult, Scalar, ScalarType, Value as GqlValue};
 use surrealdb::Error;
-use surrealdb::types::{Kind, RecordId, RecordIdKey, SurrealValue, Table as SurrealTable, Value};
+use surrealdb::types::{
+    Kind, RecordId, RecordIdKey, SurrealValue, Table as SurrealTable, Value,
+};
 use uuid::Uuid;
 
 /// ID de qualquer tabela: no banco é um RecordId (tabela + chave UUID),
@@ -53,6 +55,8 @@ impl ScalarType for Id {
 /// Uma linha por tabela.
 pub trait Entity {
     const TABLE: &'static str;
+
+    fn id(&self) -> &Id;
 
     fn new_id() -> Id {
         Id::new(Self::TABLE, Uuid::now_v7())
