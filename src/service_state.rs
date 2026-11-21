@@ -1,4 +1,7 @@
-use crate::env_vars::{self, get_aws_region, get_aws_s3_bucket_name, get_redis_url};
+use crate::env_vars::{
+    get_aws_region, get_aws_s3_bucket_name, get_db_address, get_db_password, get_db_use_db,
+    get_db_use_ns, get_redis_url,
+};
 use crate::error::ServiceError;
 use crate::graphql_subscription_operation::on_connection_init;
 use crate::kafka_common::setup::create_producer;
@@ -25,20 +28,19 @@ static KAFKA_PRODUCE: OnceCell<FutureProducer> = OnceCell::const_new();
 static S3MANAGER: OnceCell<AwsS3Manager> = OnceCell::const_new();
 
 pub async fn create_db_connection() -> Surreal<Client> {
-    let data_base_url = env_vars::get_db_address();
-    let data_base_username = env_vars::get_db_address();
-    let data_base_password = env_vars::get_db_address();
-
-    let db = Surreal::new::<Wss>(data_base_url).await.unwrap();
+    let db = Surreal::new::<Wss>(get_db_address()).await.unwrap();
 
     db.signin(Root {
-        username: data_base_username,
-        password: data_base_password,
+        username: get_db_use_db(),
+        password: get_db_password(),
     })
     .await
     .unwrap();
 
-    db.use_ns("main").use_db("main").await.unwrap();
+    db.use_ns(get_db_use_ns())
+        .use_db(get_db_use_db())
+        .await
+        .unwrap();
 
     db
 }
