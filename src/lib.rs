@@ -14,6 +14,7 @@ pub use async_graphql;
 pub use google_firebase;
 pub use lazy_graphql_macros;
 pub use serde_json;
+pub use surrealdb;
 pub use tokio_stream;
 
 #[doc(hidden)]
