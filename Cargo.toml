@@ -27,7 +27,7 @@ tokio-cron-scheduler = "0.15.1"
 serde = { version = "1.0.229", features = ["derive"] }
 dashmap = "7.0.0-rc2"
 tokio-stream = "0.1.19"
-uuid = { version = "1.29.2", features = ["v7"] }
+uuid = { version = "1.29.2", features = ["v7", "v5"] }
 redis = { version = "1.8.1", features = ["tokio-comp", "connection-manager"] }
 aws-s3-manager = { git = "https://github.com/Xsimple1010/aws-s3-manager.git", version = "0.1.4" }
 reqwest = "0.13.5"
@@ -35,3 +35,9 @@ google-firebase = { git = "https://github.com/Xsimple1010/google-firebase.git", 
 tracing = "0.1.44"
 surrealdb = { version = "4.0.1", features = ["protocol-ws"] }
 validator = { version = "0.21.0", features = ["derive"] }
+hmac = "0.13.0"
+sha2 = "0.11.2"
+hex = "0.4.3"
+
+# [build]
+# target-dir = "/home/aderval/RustroverProjects/.rust-builders/"

@@ -31,14 +31,22 @@ pub fn derive_to_single_redis_arg(input: TokenStream) -> TokenStream {
     .into()
 }
 
+use syn::Data;
+
 /// Aplica todos os derives necessários para uma mensagem de canal Redis.
+/// Struct vira `SimpleObject`; enum (de variantes com um objeto dentro) vira `Union`.
 #[proc_macro_attribute]
 pub fn subscription_message(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let input = parse_macro_input!(item as DeriveInput);
 
+    let graphql_derive = match input.data {
+        Data::Enum(_) => quote!(::lazy_graphql::async_graphql::Union),
+        _ => quote!(::lazy_graphql::async_graphql::SimpleObject),
+    };
+
     quote! {
         #[derive(
-            ::lazy_graphql::async_graphql::SimpleObject,
+            #graphql_derive,
             ::lazy_graphql::__private::serde::Serialize,
             ::lazy_graphql::__private::serde::Deserialize,
             ::lazy_graphql::lazy_graphql_macros::ToSingleRedisArg,
