@@ -1,4 +1,4 @@
-use crate::env_util::required_env;
+use crate::env_util::{optional_env, required_env};
 
 pub fn get_db_address() -> String {
     required_env("DATABASE_ADDRESS")
@@ -36,4 +36,14 @@ pub fn get_azure_vault_url() -> String {
 }
 pub fn get_redis_url() -> String {
     required_env("REDIS_URL")
+}
+
+pub fn get_hmac_secrets() -> Vec<Vec<u8>> {
+    let mut secrets = vec![required_env("HMAC_SECRET").into_bytes()];
+
+    if let Some(next) = optional_env("HMAC_SECRET_NEXT") {
+        secrets.push(next.into_bytes());
+    }
+
+    secrets
 }
